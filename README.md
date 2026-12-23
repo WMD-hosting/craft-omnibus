@@ -164,6 +164,9 @@ Run `publish` from cron every day before 08:00 local time:
 0 7 * * * cd /path/to/site && php craft omnibus/price-list/publish >/dev/null 2>&1
 ```
 
+The list holds the enabled variants of live products: a product scheduled for
+later, past its expiry date or disabled for the site is not in it.
+
 Columns, in the order of čl. III: `naziv`, `sifra`, `marka`, `neto_kolicina`,
 `jedinica_mjere`, `cijena_za_jedinicu_mjere`, `maloprodajna_cijena`,
 `posebni_oblik_prodaje` (DA/NE), `naziv_posebnog_oblika_prodaje`,
