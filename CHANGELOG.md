@@ -1,5 +1,10 @@
 # Release Notes for Omnibus, Price History and Anchor Price
 
+## 1.4.2 - 2026-12-23
+
+### Fixed
+- The price list from Commerce also listed an enabled product whose post date was still to come, with its name and price, and one past its expiry date, since 1.1.0: only `enabled` was checked, and Commerce keeps both enabled (status `pending` and `expired`). It now holds live products only, so a product disabled for the site is left out too. A list from an uploaded file is unchanged. Files published earlier keep those rows until `retentionDays` removes them.
+
 ## 1.4.1 - 2026-11-12
 
 ### Added

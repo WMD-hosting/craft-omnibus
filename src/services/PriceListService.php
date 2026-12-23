@@ -154,8 +154,8 @@ class PriceListService extends Component
 
     /**
      * Builds the rows of one outlet (the first outlet when null): one per
-     * enabled, live variant, or one per row of the uploaded file when the
-     * source is a file.
+     * enabled variant of a live product, or one per row of the uploaded file
+     * when the source is a file.
      *
      * @return list<array<string, string>>
      */
@@ -288,7 +288,8 @@ class PriceListService extends Component
         foreach ($query->each() as $variant) {
             /** @var Variant $variant */
             $product = $variant->getOwner();
-            if (!$product instanceof Product || !$product->enabled) {
+            // Live only: the list is public, and Commerce keeps a product scheduled for later or expired enabled.
+            if (!$product instanceof Product || $product->getStatus() !== Product::STATUS_LIVE) {
                 continue;
             }
 
